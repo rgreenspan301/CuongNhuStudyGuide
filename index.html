@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Cuong Nhu Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A study guide for Cuong Nhu martial arts students. Type the items of each philosophy, from the Three-O's Principle through the Shodan set, or the eight codes of ethics from memory, then check for a green check or red X and see the correct answer. Filter philosophies by belt rank from One Green to Shodan, including the Brown Belt pyramid formulas. A quiz, flash-card or memorization trainer for the dojo.">
@@ -102,9 +108,41 @@ main.wrap{padding-block:1.1rem 3.5rem;display:flex;flex-direction:column;gap:1re
 .welcome .credit a{color:inherit;text-decoration:underline;user-select:all}
 .welcome-actions .btn{padding:.6rem 1.15rem;font-size:.85rem}
 footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem 0 2rem}
-@media (max-width:420px){ .brand{font-size:1.25rem} .modes{width:100%;margin-left:0} }
+.field input,.field textarea{font-size:16px}
+.btn{min-height:38px}
+.sm{display:none}
+@media (max-width:600px){
+  .head-in{padding-block:.6rem;gap:.5rem}
+  .brand{font-size:1.2rem}
+  .modes{width:100%;margin-left:0;gap:.35rem}
+  .mode-btn{flex:1 1 0;padding:.5rem .2rem;font-size:.7rem;letter-spacing:.02em;text-align:center;min-height:38px;white-space:nowrap}
+  .lg{display:none} .sm{display:inline}
+  .controls{padding-block:.6rem;gap:.55rem}
+  .ranks{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ranks::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;white-space:nowrap;padding:.42rem .75rem}
+  .page-actions{width:100%;margin-left:0;gap:.4rem}
+  .page-actions .btn{flex:1 1 0;padding:.5rem .25rem;font-size:.7rem;min-height:40px}
+  .page-actions .score{width:100%;margin-left:0;text-align:center}
+  main.wrap{padding-block:.8rem 3.5rem}
+  main{gap:.8rem}
+  .card-h{padding:.75rem .85rem}
+  .rows{padding:.35rem .85rem .8rem}
+  .row{gap:.45rem}
+  .num{min-width:1.05rem}
+  .field input{min-height:44px}
+  .actions{padding:.2rem .85rem .9rem;gap:.4rem}
+  .actions .btn{flex:1 1 auto;min-height:42px;padding:.5rem .5rem}
+  .tally{width:100%;text-align:right}
+  .welcome{padding:1.1rem 1rem}
+  .welcome h1{font-size:1.45rem}
+  .welcome-actions .btn{flex:1 1 auto}
+  .plabel{min-width:3.1rem}
+}
 </style>
 
+</head>
+<body>
 <div class="topband"></div>
 <header>
   <div class="wrap head-in">
@@ -209,7 +247,7 @@ function renderControls(){
   c.innerHTML = left +
     '<div class="page-actions">'+
       '<button class="btn ghost" onclick="checkAll()">Check all</button>'+
-      '<button class="btn ghost" onclick="revealAll()">Show all answers</button>'+
+      '<button class="btn ghost" onclick="revealAll()"><span class="lg">Show all answers</span><span class="sm">Show all</span></button>'+
       '<button class="btn ghost" onclick="clearAll()">Clear all</button>'+
       '<span class="score" id="score"></span>'+
     '</div>';
@@ -248,14 +286,14 @@ function welcomePage(){
 function labeledRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num plabel">'+esc(label)+'</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
 function inputRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num">'+(i+1)+'.</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
@@ -384,8 +422,17 @@ function updateScore(){
 function cssId(s){ return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
 function attr(s){ return esc(s); }
 function jsa(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+// Enter / Next jumps to the next answer box
+document.addEventListener('keydown',e=>{
+  const t=e.target; if(e.key!=='Enter'||t.tagName!=='INPUT'||!t.dataset.key) return;
+  e.preventDefault();
+  const all=[...document.querySelectorAll('#main input[data-key]')]; const nx=all[all.indexOf(t)+1];
+  if(nx){ nx.focus(); nx.scrollIntoView({block:'center',behavior:'smooth'}); } else t.blur();
+});
 // auto-hide header: hide when scrolling down, reveal when scrolling up
 let _lastY=window.scrollY||0;
 window.addEventListener('scroll',()=>{ const y=window.scrollY||0, hd=document.querySelector('header');
   if(y>_lastY && y>80) hd.classList.add('head-hidden'); else hd.classList.remove('head-hidden'); _lastY=y; },{passive:true});
 </script>
+</body>
+</html>
