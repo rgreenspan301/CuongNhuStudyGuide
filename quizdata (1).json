@@ -1,0 +1,681 @@
+{
+  "philosophies": [
+    {
+      "rank": "One Green",
+      "entries": [
+        {
+          "name": "Three-O's Principle",
+          "items": [
+            "Open mind",
+            "Open heart",
+            "Open arms"
+          ]
+        },
+        {
+          "name": "Five Firsts for Friendship",
+          "items": [
+            "Communicate",
+            "Smile",
+            "Care",
+            "Share",
+            "Forgive"
+          ]
+        },
+        {
+          "name": "Five Steps to Health",
+          "items": [
+            "Think",
+            "Eat",
+            "Exercise",
+            "Rest",
+            "Perform"
+          ]
+        },
+        {
+          "name": "Five S's for Warmups",
+          "items": [
+            "Safety",
+            "Slowness",
+            "Self-awareness",
+            "Stretching",
+            "Strengthening"
+          ]
+        },
+        {
+          "name": "Five A's for Self Defense",
+          "items": [
+            "Awareness",
+            "Alertness",
+            "Avoidance",
+            "Anticipation",
+            "Action"
+          ]
+        },
+        {
+          "name": "Five W's for Self Defense",
+          "items": [
+            "Wrong time",
+            "Wrong place",
+            "Wrong people",
+            "Wrong attitude",
+            "Wrong techniques"
+          ]
+        },
+        {
+          "name": "Five R's for Self Defense",
+          "items": [
+            "Right perspective",
+            "Right time",
+            "Right place",
+            "Right techniques",
+            "Run"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Two Green",
+      "entries": [
+        {
+          "name": "Five P's of Achievers",
+          "items": [
+            "Perspective",
+            "Patience",
+            "Perseverance",
+            "Pride in accomplishment",
+            "Practice 'til perfect"
+          ]
+        },
+        {
+          "name": "Five D's of a Winner",
+          "items": [
+            "Direction",
+            "Discipline",
+            "Determination",
+            "Dedication",
+            "Do 'til death"
+          ]
+        },
+        {
+          "name": "Five Think Rights (No Brain, No Gain)",
+          "items": [
+            "Think simpler",
+            "Think faster",
+            "Think better",
+            "Think deeper",
+            "Think wiser"
+          ]
+        },
+        {
+          "name": "Five Res's for Interrelating",
+          "items": [
+            "Responsibility (self respect)",
+            "Respect others",
+            "Responsiveness",
+            "Resolution",
+            "Resilience"
+          ]
+        },
+        {
+          "name": "Five F's for Learning and Teaching",
+          "items": [
+            "Fun",
+            "Friendship",
+            "Focus",
+            "Fly your spirit",
+            "Finish your goal"
+          ]
+        },
+        {
+          "name": "Five Re's of Meditation",
+          "items": [
+            "Relaxation",
+            "Respiration",
+            "Renewal / rejuvenation",
+            "Reflection",
+            "Realization"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Green Belt",
+      "entries": [
+        {
+          "name": "Five Sources of Power",
+          "items": [
+            "Mind",
+            "Body",
+            "Spirit",
+            "Soul",
+            "Ki"
+          ]
+        },
+        {
+          "name": "Seven Martial Arts of Influence",
+          "items": [
+            "Shotokan",
+            "Boxing",
+            "Judo",
+            "Aikido",
+            "Wing Chun",
+            "Tai Chi Chuan",
+            "Vovinam"
+          ]
+        },
+        {
+          "name": "Five Controls for Self Defense",
+          "items": [
+            "Control area (awareness)",
+            "Control yourself (fear, anger)",
+            "Control attackers (strategy)",
+            "Control the situation",
+            "Control consequences"
+          ]
+        },
+        {
+          "name": "Five All's for Self Defense (3-D)",
+          "items": [
+            "All angles",
+            "All levels",
+            "All techniques",
+            "All situations",
+            "All people"
+          ]
+        },
+        {
+          "name": "Five Wins of a Winner",
+          "items": [
+            "Over yourself",
+            "Opponent's respect",
+            "Third party's respect",
+            "Over the situation",
+            "People's hearts"
+          ]
+        },
+        {
+          "name": "Ten Don'ts for Sparring",
+          "items": [
+            "Angry",
+            "Fearful",
+            "Tense",
+            "Hurried",
+            "Waste energy",
+            "Overconfident",
+            "Distracted",
+            "Pre-conceived ideas",
+            "Discouraged if you lose",
+            "Afraid of losing"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "One Brown",
+      "entries": [
+        {
+          "name": "Five Steps in Cuong Nhu Philosophy",
+          "items": [
+            "Living",
+            "Giving",
+            "Caring",
+            "Sharing",
+            "Loving"
+          ]
+        },
+        {
+          "name": "Five Selves",
+          "items": [
+            "Self-acceptance / self-tolerance",
+            "Self-confidence",
+            "Self-esteem",
+            "Self-control",
+            "Selflessness"
+          ]
+        },
+        {
+          "name": "Eight Sources of Learning",
+          "items": [
+            "Sensei and sempai",
+            "Classmates",
+            "Mirrors",
+            "Books, media",
+            "Tournaments",
+            "Training equipment",
+            "Yourself",
+            "Seminars"
+          ]
+        },
+        {
+          "name": "Five Re's for Healing",
+          "items": [
+            "Reduce",
+            "Relax",
+            "Reach",
+            "Reevaluate",
+            "Remember"
+          ]
+        },
+        {
+          "name": "The Foundation for Peak Performance: Simple as ABCDE",
+          "items": [
+            "Awareness (well prepared and planned) (right perspective, right attitude)",
+            "Belief (in self and others)",
+            "Commitment (to excellence)",
+            "Dedication (labor of love)",
+            "Enlightenment"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Two Brown",
+      "entries": [
+        {
+          "name": "Five F's for Training",
+          "items": [
+            "Fortify your body",
+            "Find your own way",
+            "Fly your spirit",
+            "Feed your soul",
+            "Flow your ki"
+          ]
+        },
+        {
+          "name": "Five S's for Safe Training / Running",
+          "items": [
+            "Sane – Sight",
+            "Stretching",
+            "Stamina",
+            "Strength",
+            "Speed"
+          ]
+        },
+        {
+          "name": "Ten C's for Successful Training / Running",
+          "items": [
+            "Commitment",
+            "Coaching",
+            "Consistency",
+            "Courage",
+            "Conditioning",
+            "Camaraderie",
+            "Concentration",
+            "Communication",
+            "Competition with yourself",
+            "Control of your body"
+          ]
+        },
+        {
+          "name": "Training / Running Relation to Other Sports",
+          "items": [
+            "Focus (timing)",
+            "Power",
+            "Endurance",
+            "Flexibility (conditioning)",
+            "Perspective"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Brown Belt",
+      "entries": [
+        {
+          "name": "Ten \"Nesses\" of Leadership",
+          "items": [
+            "Fitness – Health",
+            "Wellness – Health",
+            "Assertiveness – PR",
+            "Openness – PR",
+            "Fairness - PR",
+            "Directness – PR",
+            "Oneness – Improvement",
+            "Togetherness – Improvement",
+            "Forgiveness – Improvement",
+            "Creativeness – Improvement"
+          ]
+        },
+        {
+          "name": "5 Ups of Learning and Teaching",
+          "items": [
+            "Shut Up",
+            "Put Up",
+            "Beat Up",
+            "Keep Up",
+            "Live Up"
+          ]
+        },
+        {
+          "name": "Five Troubles To Avoid",
+          "items": [
+            "Alcohol abuse",
+            "Bigoted bull",
+            "Cardiovascular carelessness",
+            "Drug dependency",
+            "Excessive ego"
+          ]
+        },
+        {
+          "name": "Pyramid Formulas for Happiness, Harmony and Healthy Training",
+          "pyramid": true
+        }
+      ]
+    },
+    {
+      "rank": "One Black",
+      "entries": [
+        {
+          "name": "Ten Stages of Growth",
+          "items": [
+            "Nobody",
+            "Learner",
+            "Worker",
+            "Fighter",
+            "Achiever",
+            "Winner",
+            "Teacher",
+            "Leader",
+            "Thinker",
+            "Philosopher",
+            "Nobody"
+          ]
+        },
+        {
+          "name": "Five Loves of a Sensei",
+          "items": [
+            "Teaching",
+            "Sharing",
+            "Students",
+            "Martial arts",
+            "Growth"
+          ]
+        },
+        {
+          "name": "Five Negatives in Teaching",
+          "items": [
+            "Don't ridicule any student",
+            "Don't make discriminatory remarks",
+            "Don't push students excessively (to avoid burning them out)",
+            "Don't show favoritism",
+            "Don't lose your composure"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Two Black",
+      "entries": [
+        {
+          "name": "Twelve \"Tions\" for Teaching",
+          "items": [
+            "Communication",
+            "Simplification",
+            "Explanation",
+            "Demonstration",
+            "Repetition",
+            "Correction",
+            "Creation",
+            "Interrelation",
+            "Reflection",
+            "Motivation",
+            "Evaluation",
+            "Dedication"
+          ]
+        },
+        {
+          "name": "Five Trues for Love of Life",
+          "items": [
+            "True friendship",
+            "True love",
+            "True happiness",
+            "True peace",
+            "True freedom"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Black Belt",
+      "entries": [
+        {
+          "name": "5 Fears of Achievement",
+          "items": [
+            "Hard work",
+            "Failure",
+            "Intimidation or pressure",
+            "Associating with people",
+            "Death"
+          ]
+        },
+        {
+          "name": "Five \"Tions\" of Leadership",
+          "items": [
+            "Communication",
+            "Education",
+            "Application / action",
+            "Delegation",
+            "Production"
+          ]
+        },
+        {
+          "name": "Five Togethers at Annual Training",
+          "items": [
+            "Physically we train together",
+            "Socially we eat and live together",
+            "Intellectually we think together",
+            "Spiritually we learn, share and grow together",
+            "Enjoy togetherness and harmony"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": "Shodan",
+      "entries": [
+        {
+          "name": "Five Saves in Wing Chun",
+          "items": [
+            "Distance",
+            "Energy",
+            "Manpower",
+            "Time",
+            "Life"
+          ]
+        },
+        {
+          "name": "5 E's in Education",
+          "items": [
+            "Expertise",
+            "Eagerness",
+            "Enthusiasm",
+            "Enhancement",
+            "Enamor"
+          ]
+        },
+        {
+          "name": "5 C's for Good Communication",
+          "items": [
+            "Clear",
+            "Concise",
+            "Concrete",
+            "Consultative (2-way)",
+            "Composed"
+          ]
+        },
+        {
+          "name": "5 V's in Poor Communication",
+          "items": [
+            "Vague",
+            "Verbose",
+            "Variable",
+            "Vacant",
+            "Vituperative"
+          ]
+        }
+      ]
+    }
+  ],
+  "codes": [
+    "Cuong Nhu students should strive to improve themselves and their abilities in the martial arts in order to serve the people.",
+    "All students should be faithful to the ideals of Cuong Nhu and attempt to spread and develop these beliefs within the younger generation so that they too will be morally and physically fit.",
+    "All members of Cuong Nhu are unified in spirit and respect each other and their instructors.",
+    "Only by absolute discipline of mind, body, and spirit do students maintain honor in Cuong Nhu.",
+    "All members should respect all other styles of martial arts and only use martial arts techniques for self-defense and to protect truth and reason.",
+    "Cuong Nhu students through dedicated daily practice increase their spirit, stamina and moral character.",
+    "The goal of Cuong Nhu students is to maintain a pure, simple, sincere, and noble life.",
+    "Self-confidence, self-control, modesty and a non-defeatist attitude are the mental keynotes for students of Cuong Nhu."
+  ],
+  "blocks": [
+    {
+      "rank": "One Green",
+      "items": [
+        [
+          "Lower block"
+        ],
+        [
+          "Inner middle block",
+          "Middle block"
+        ],
+        [
+          "Rising block"
+        ]
+      ]
+    },
+    {
+      "rank": "Two Green",
+      "items": [
+        [
+          "Outer block"
+        ],
+        [
+          "Knifehand block"
+        ]
+      ]
+    },
+    {
+      "rank": "Green Belt",
+      "items": [
+        [
+          "Elbow block"
+        ],
+        [
+          "Middle low block"
+        ]
+      ]
+    },
+    {
+      "rank": "One Brown",
+      "items": [
+        [
+          "Soft lower block"
+        ],
+        [
+          "Soft inner middle block",
+          "Soft middle block"
+        ],
+        [
+          "Soft rising block"
+        ],
+        [
+          "Soft outer block",
+          "Monkey"
+        ]
+      ]
+    },
+    {
+      "rank": "Two Brown",
+      "items": [
+        [
+          "Soft knifehand block",
+          "Crane"
+        ],
+        [
+          "Downward forearm block"
+        ],
+        [
+          "Sweeping blocks"
+        ]
+      ]
+    },
+    {
+      "rank": "Brown Belt",
+      "items": [
+        [
+          "Soft middle low block"
+        ],
+        [
+          "Pressing block"
+        ]
+      ]
+    },
+    {
+      "rank": "One Black",
+      "items": [
+        [
+          "Palm push"
+        ]
+      ]
+    }
+  ],
+  "pyramid": {
+    "levels": [
+      {
+        "label": "A",
+        "any": [
+          "Spirit"
+        ]
+      },
+      {
+        "label": "B",
+        "any": [
+          "Soul"
+        ]
+      },
+      {
+        "label": "C",
+        "any": [
+          "Mind"
+        ]
+      },
+      {
+        "label": "D",
+        "any": [
+          "Body"
+        ]
+      }
+    ],
+    "formulas": [
+      {
+        "label": "HA·HA",
+        "all": [
+          "Happiness",
+          "Harmony"
+        ]
+      },
+      {
+        "label": "F₂",
+        "all": [
+          "Freedom",
+          "Forgiveness"
+        ]
+      },
+      {
+        "label": "I₃",
+        "all": [
+          "Ideals",
+          "Intellect",
+          "Independence"
+        ]
+      },
+      {
+        "label": "(HE)₃",
+        "all": [
+          "Health",
+          "Help",
+          "Heal"
+        ]
+      }
+    ]
+  }
+}

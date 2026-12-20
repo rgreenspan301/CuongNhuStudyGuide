@@ -1,0 +1,391 @@
+<title>Cuong Nhu Study Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A study guide for Cuong Nhu martial arts students. Type the items of each philosophy, from the Three-O's Principle through the Shodan set, or the eight codes of ethics from memory, then check for a green check or red X and see the correct answer. Filter philosophies by belt rank from One Green to Shodan, including the Brown Belt pyramid formulas. A quiz, flash-card or memorization trainer for the dojo.">
+<style>
+/* Layout: focused single column; sticky rank/mode bar; one card per philosophy. */
+:root{
+  --bg:#e9ecef; --surface:#ffffff; --fg:#1f2730; --muted:#5c6773;
+  --line:#d7dce1; --accent:#c62b2b; --accent-ink:#fff;
+  --ok:#1f7a46; --ok-bg:#e4f3ec; --no:#c62b2b; --no-bg:#fbe9e7;
+  --green:#3f8f4f; --brown:#7c4a26; --black:#2b2a27;
+  --radius:12px; --maxw:760px;
+  --f-head:"Oswald",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13161a; --surface:#20242b; --fg:#e7eaef; --muted:#9aa4b0; --line:#323842;
+  --accent:#ef5350; --accent-ink:#1a0e0e;
+  --ok:#52c07e; --ok-bg:#163226; --no:#ef5350; --no-bg:#3a1c1b;
+  --green:#5fb06d; --brown:#b07b4e; --black:#cfcabd; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#13161a; --surface:#20242b; --fg:#e7eaef; --muted:#9aa4b0; --line:#323842;
+  --accent:#ef5350; --accent-ink:#1a0e0e;
+  --ok:#52c07e; --ok-bg:#163226; --no:#ef5350; --no-bg:#3a1c1b;
+  --green:#5fb06d; --brown:#b07b4e; --black:#cfcabd; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.5;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;margin:0;letter-spacing:.01em}
+button{font-family:var(--f-body);cursor:pointer}
+.topband{background:var(--surface)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--surface);border-bottom:1px solid var(--line);transition:transform .25s ease}
+header.head-hidden{transform:translateY(-110%)}
+.head-in{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;padding-block:.8rem}
+.brand{font-family:var(--f-head);font-weight:700;font-size:1.5rem;letter-spacing:.02em;text-transform:uppercase}
+.brand .dot{color:var(--accent)}
+.tag{color:var(--muted);font-size:.8rem}
+.modes{display:flex;gap:.4rem;margin-left:auto}
+.mode-btn{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.04em;font-size:.82rem;
+  background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:.35rem .9rem}
+.mode-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.controls{padding-block:.8rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.ranks{display:flex;gap:.4rem;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;background:var(--surface);
+  color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:.3rem .7rem}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pill .belt{width:.6rem;height:.6rem;border-radius:50%;flex:0 0 auto}
+.score{margin-left:auto;font-family:var(--f-head);font-size:.9rem;color:var(--muted);white-space:nowrap}
+.page-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-left:auto}
+.score b{color:var(--fg);font-variant-numeric:tabular-nums}
+main.wrap{padding-block:1.1rem 3.5rem;display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-h{display:flex;align-items:center;gap:.6rem;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--muted)}
+.eyebrow .belt{width:.55rem;height:.55rem;border-radius:50%}
+.beltwrap{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.belt.bar{width:1.1rem;height:.42rem;border-radius:2px}
+.card-h h2{font-size:1.15rem;line-height:1.15}
+.card-h .count{margin-left:auto;font-size:.72rem;color:var(--muted);font-family:var(--f-head);
+  text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.rows{padding:.5rem 1rem 1rem}
+.row{display:flex;gap:.6rem;align-items:flex-start;padding-top:.55rem}
+.num{font-family:var(--f-head);color:var(--muted);min-width:1.3rem;text-align:right;padding-top:.5rem;
+  font-variant-numeric:tabular-nums;font-size:.95rem}
+.field{flex:1;min-width:0}
+.field input,.field textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);
+  border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem}
+.field textarea{resize:vertical;min-height:4.5rem;line-height:1.45}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.mark{min-width:1.4rem;text-align:center;padding-top:.5rem;font-size:1.1rem;font-weight:700}
+.mark.ok{color:var(--ok)} .mark.no{color:var(--no)}
+.row.ok input,.row.ok textarea{border-color:var(--ok);background:var(--ok-bg)}
+.row.no input,.row.no textarea{border-color:var(--no);background:var(--no-bg)}
+.correct{font-size:.95rem;color:var(--muted);padding:.35rem 0 0 .1rem}
+.correct b{color:var(--fg);font-weight:600}
+.alt{color:var(--muted);font-weight:400;font-size:.9em}
+.pprompt{margin:.9rem 0 .1rem;font-size:.92rem;color:var(--muted)}
+.plabel{min-width:3.6rem;text-align:left;color:var(--fg);font-weight:600}
+.pyramid-fig{margin:0 0 .6rem;text-align:center}
+.pyramid-img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:8px}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;padding:.3rem 1rem 1rem}
+.btn{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.04em;font-size:.78rem;
+  border-radius:8px;padding:.45rem .9rem;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.tally{margin-left:auto;align-self:center;font-family:var(--f-head);font-size:.85rem;font-variant-numeric:tabular-nums}
+.tally.ok{color:var(--ok)} .tally.part{color:var(--muted)}
+.note{color:var(--muted);font-size:.88rem;padding:.4rem .2rem}
+.loaderr{background:var(--no-bg);border:1px solid var(--no);border-radius:var(--radius);padding:1rem 1.1rem;color:var(--fg)}
+.loaderr h3{color:var(--no);margin-bottom:.4rem}
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.3rem;margin-top:.4rem}
+.welcome h1{font-size:1.7rem;margin-bottom:.5rem;text-wrap:balance}
+.welcome .lead{color:var(--muted);font-size:1.02rem;margin:0 0 1.1rem}
+.welcome ol.steps{margin:0 0 1.3rem;padding-left:1.25rem;display:flex;flex-direction:column;gap:.55rem}
+.welcome ol.steps li{padding-left:.15rem;line-height:1.5}
+.welcome-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.welcome .credit{margin:1.6rem 0 0;padding-top:1rem;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);line-height:1.55}
+.welcome .credit a{color:inherit;text-decoration:underline;user-select:all}
+.welcome-actions .btn{padding:.6rem 1.15rem;font-size:.85rem}
+footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem 0 2rem}
+@media (max-width:420px){ .brand{font-size:1.25rem} .modes{width:100%;margin-left:0} }
+</style>
+
+<div class="topband"></div>
+<header>
+  <div class="wrap head-in">
+    <span class="brand">Cuong&nbsp;Nhu</span>
+    <div class="modes">
+      <button class="mode-btn" id="m-welcome" aria-pressed="true" onclick="setMode('welcome')">Welcome</button>
+      <button class="mode-btn" id="m-phil" aria-pressed="false" onclick="setMode('phil')">Philosophies</button>
+      <button class="mode-btn" id="m-eth" aria-pressed="false" onclick="setMode('eth')">Code of Ethics</button>
+    </div>
+  </div>
+  <div class="wrap controls" id="controls"></div>
+</header>
+
+<main class="wrap" id="main"><p class="note">Loading…</p></main>
+
+<script>
+let DATA=null, GROUPS=[], ITEMS={}, CODES=[], BLOCKS=[], BLOCK_ITEMS={}, PYRA={levels:[],formulas:[]}, PYRA_COMBINED=[], PYRA_KEY='';
+const PYRAMID_IMG="pyramid.png";
+const RANK_BELT = r => /shodan/i.test(r) ? 'var(--accent)' : /black/i.test(r) ? 'var(--black)' : /brown/i.test(r) ? 'var(--brown)' : 'var(--green)';
+function beltMark(rank){
+  const col=RANK_BELT(rank), dot='<span class="belt" style="background:'+col+'"></span>';
+  const inner = /belt/i.test(rank) ? '<span class="belt bar" style="background:'+col+'"></span>'
+              : /\btwo\b/i.test(rank) ? dot+dot : dot;
+  return '<span class="beltwrap">'+inner+'</span>';
+}
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s||'').toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' ').trim();
+
+// ---- fuzzy spelling: accept answers that are only a letter or two off ----
+function editDistance(a,b){            // Damerau-Levenshtein (counts a swap as 1)
+  const al=a.length, bl=b.length;
+  if(!al) return bl; if(!bl) return al;
+  const d=[]; for(let i=0;i<=al;i++){d[i]=[i];} for(let j=0;j<=bl;j++){d[0][j]=j;}
+  for(let i=1;i<=al;i++) for(let j=1;j<=bl;j++){
+    const cost=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j], d[i-2][j-2]+1);
+  }
+  return d[al][bl];
+}
+function closeEnough(typed, correct, lenient){
+  const t=norm(typed), c=norm(correct);
+  if(!t) return false;
+  if(t===c) return true;
+  let allowed = c.length<=5 ? 1 : 2;              // <<< philosophies: a letter or two
+  if(lenient) allowed = Math.ceil(c.length*0.07);// <<< codes: ~7% of the sentence (raise for looser)
+  return editDistance(t,c) <= allowed;
+}
+
+
+let state = {mode:'welcome', ranks:{phil:[],blocks:[]}, ans:{phil:{}, eth:{}, blocks:{}, pyramid:{}}};
+try{const s=JSON.parse(localStorage.getItem('cn_quiz_v1'));if(s)state=Object.assign(state,s);}catch(e){}
+if(Array.isArray(state.ranks)) state.ranks={phil:state.ranks, blocks:[]};   // migrate old single-list shape
+state.ranks = Object.assign({phil:[],blocks:[]}, state.ranks||{});
+state.ans = Object.assign({phil:{},eth:{},blocks:{},pyramid:{}}, state.ans||{});
+delete state.rank;
+state.mode='welcome';   // everything starts on the welcome tab
+state.ranks={phil:[],blocks:[]};   // philosophies and blocks start at all ranks
+const save = ()=>{try{localStorage.setItem('cn_quiz_v1',JSON.stringify(state));}catch(e){}};
+
+// ---- content lives in quizdata.json, next to this file ----
+fetch('quizdata.json',{cache:'no-store'})
+  .then(r=>{ if(!r.ok) throw new Error('could not find quizdata.json (HTTP '+r.status+')'); return r.text(); })
+  .then(t=>{
+    try{ DATA=JSON.parse(t); }
+    catch(e){ throw new Error('quizdata.json has a formatting mistake ('+e.message+'). If you just edited it, check for a missing comma or quotation mark.'); }
+    GROUPS=DATA.philosophies||[]; CODES=DATA.codes||[]; BLOCKS=DATA.blocks||[];
+    GROUPS.forEach(g=>(g.entries||[]).forEach(e=>{ if(e.pyramid) PYRA_KEY=e.name; else ITEMS[e.name]=e.items; }));
+    BLOCKS.forEach(g=>{BLOCK_ITEMS[g.rank]=g.items||[];});
+    PYRA=DATA.pyramid||{levels:[],formulas:[]};
+    PYRA_COMBINED=(PYRA.levels||[]).concat(PYRA.formulas||[]);
+    render();
+  })
+  .catch(e=>{
+    document.getElementById('main').innerHTML='<div class="loaderr"><h3>The questions couldn\u2019t load</h3>'+
+      '<p>'+esc(e.message)+'</p>'+
+      '<p>If you opened this file by double-clicking it on your computer, that\u2019s expected: browsers block it from reading quizdata.json that way. Open it from the website address instead.</p></div>';
+  });
+
+
+function setMode(m){ if(!DATA)return; state.mode=m;save();
+  document.getElementById('m-welcome').setAttribute('aria-pressed',m==='welcome');
+  document.getElementById('m-phil').setAttribute('aria-pressed',m==='phil');
+  document.getElementById('m-eth').setAttribute('aria-pressed',m==='eth');
+  window.scrollTo(0,0); render();}
+function clearRanks(){state.ranks[state.mode]=[];save();render();}
+function toggleRank(r){const sel=state.ranks[state.mode]; const i=sel.indexOf(r); if(i<0) sel.push(r); else sel.splice(i,1); save();render();}
+function render(){ if(!DATA)return; renderControls(); renderMain(); }
+
+function renderControls(){
+  const c=document.getElementById('controls');
+  if(state.mode==='welcome'){ c.hidden=true; c.innerHTML=''; return; }
+  c.hidden=false;
+  let left='';
+  if(state.mode==='phil' || state.mode==='blocks'){
+    const groups = state.mode==='blocks' ? BLOCKS : GROUPS;
+    const sel = state.ranks[state.mode];
+    left='<div class="ranks"><button class="pill" aria-pressed="'+(sel.length===0)+'" onclick="clearRanks()">All ranks</button>';
+    groups.forEach(g=>{ left+='<button class="pill" aria-pressed="'+(sel.indexOf(g.rank)>=0)+'" onclick="toggleRank(\''+jsa(g.rank)+'\')">'+beltMark(g.rank)+esc(g.rank)+'</button>'; });
+    left+='</div>';
+  }
+  c.innerHTML = left +
+    '<div class="page-actions">'+
+      '<button class="btn ghost" onclick="checkAll()">Check all</button>'+
+      '<button class="btn ghost" onclick="revealAll()">Show all answers</button>'+
+      '<button class="btn ghost" onclick="clearAll()">Clear all</button>'+
+      '<span class="score" id="score"></span>'+
+    '</div>';
+}
+
+function renderMain(){
+  const m=document.getElementById('main');
+  if(state.mode==='welcome'){ m.innerHTML=welcomePage(); return; }
+  m.innerHTML = state.mode==='phil' ? philCards() : state.mode==='blocks' ? blocksCards() : ethCards();
+  const store = state.ans[state.mode];
+  m.querySelectorAll('[data-key]').forEach(inp=>{
+    const key=inp.dataset.key, i=inp.dataset.idx;
+    if(store[key]&&store[key][i]!=null) inp.value=store[key][i];
+    inp.addEventListener('input',()=>{ (store[key]=store[key]||[])[i]=inp.value; save(); });
+  });
+  updateScore();
+}
+
+function welcomePage(){
+  return '<section class="welcome">'+
+    '<h1>Cuong Nhu Study Guide</h1>'+
+    '<p class="lead">Pick a section at the top: <b>Philosophies</b> or <b>Code of Ethics</b>.</p>'+
+    '<ol class="steps">'+
+      '<li>In the Philosophies tab, you can select one or more belt ranks, or leave <b>All ranks</b> on.</li>'+
+      '<li>To use the study guide, type your answer for each philosophy into the blanks provided. You can check your answers for each philosophy individually, or for all the philosophies of the selected rank(s) using the <b>Check all</b> button at the top. Correct answers will be highlighted in green with a check mark. Incorrect answers will be highlighted in red with an X, and the correct answer will be shown.</li>'+
+      '<li>To use the study guide again, you can clear your answers for each philosophy individually, or for all the philosophies of the selected rank(s) using the <b>Clear all</b> button at the top.</li>'+
+      '<li>I tried to make spelling somewhat forgiving: a letter or two off will count, and capitalization and extra spaces don\u2019t matter.</li>'+
+    '</ol>'+
+    '<div class="welcome-actions">'+
+      '<button class="btn primary" onclick="setMode(\'phil\')">Philosophies</button>'+
+      '<button class="btn" onclick="setMode(\'eth\')">Code of Ethics</button>'+
+    '</div>'+
+    '<p class="credit">This guide was developed by Rachel Greenspan, Kim Hiep Si dojo. If you find any errors or have any suggestions, please email her at <a href="mailto:rgreenspan1@gmail.com">rgreenspan1@gmail.com</a>.<br>Version 0.1 \u00b7 Last updated 12-20-2026</p>'+
+  '</section>';
+}
+function labeledRow(key,i,label){
+  return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
+    '<div class="num plabel">'+esc(label)+'</div>'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+      '<div class="correct" hidden></div></div>'+
+    '<div class="mark" aria-hidden="true"></div></div>';
+}
+function inputRow(key,i,label){
+  return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
+    '<div class="num">'+(i+1)+'.</div>'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+      '<div class="correct" hidden></div></div>'+
+    '<div class="mark" aria-hidden="true"></div></div>';
+}
+function philCards(){
+  let out='';
+  GROUPS.forEach(g=>{
+    if(state.ranks.phil.length>0 && state.ranks.phil.indexOf(g.rank)<0) return;
+    (g.entries||[]).forEach(e=>{
+      if(e.pyramid){ out+=pyramidCard(g.rank, e.name); return; }
+      const items=e.items||[]; let rows='';
+      items.forEach((_,i)=>{ rows+=inputRow(e.name,i,'Item '+(i+1)); });
+      out+=card(beltMark(g.rank)+esc(g.rank), e.name, '', rows, e.name);
+    });
+  });
+  return out || '<p class="note">No philosophies in this rank.</p>';
+}
+function blocksCards(){
+  let out='';
+  BLOCKS.forEach(g=>{
+    if(state.ranks.blocks.length>0 && state.ranks.blocks.indexOf(g.rank)<0) return;
+    const items=g.items||[]; let rows='';
+    items.forEach((_,i)=>{ rows+=inputRow(g.rank,i,'Block '+(i+1)); });
+    out+=card(beltMark(g.rank), g.rank, '', rows, g.rank);
+  });
+  return out || '<p class="note">No ranks selected.</p>';
+}
+function pyramidCard(rank, name){
+  let rows='<figure class="pyramid-fig"><img class="pyramid-img" alt="Cuong Nhu pyramid: four stacked levels labeled A at the top through D at the bottom on the left, and the formulas HA-HA, F2, I3 and (HE)3 on the right." src="'+PYRAMID_IMG+'"></figure>';
+  const nL=(PYRA.levels||[]).length;
+  rows+='<p class="pprompt">For the left side of the pyramid, type the word that goes where each letter (A–D) is.</p>';
+  PYRA_COMBINED.forEach((row,i)=>{
+    if(i===nL) rows+='<p class="pprompt">For the right side of the pyramid, type what each formula stands for.</p>';
+    rows+=labeledRow(name,i,row.label);
+  });
+  return card(beltMark(rank)+esc(rank), name, '', rows, name);
+}
+
+function ethCards(){
+  let out='';
+  CODES.forEach((code,i)=>{
+    const name='Code '+(i+1);
+    const rows='<div class="row" id="row-'+cssId(name)+'-0">'+
+        '<div class="field"><textarea autocomplete="off" spellcheck="true" data-key="'+attr(name)+'" data-idx="0" aria-label="'+name+'"></textarea>'+
+          '<div class="correct" hidden></div></div>'+
+        '<div class="mark" aria-hidden="true"></div></div>';
+    out+=card('','Code of Ethics '+(i+1),'',rows,name);
+  });
+  return out || '<p class="note">No codes found in quizdata.json.</p>';
+}
+
+function card(eyebrowHTML,title,count,rows,key){
+  const eyebrow = eyebrowHTML ? '<div class="eyebrow">'+eyebrowHTML+'</div>' : '';
+  return '<section class="card" data-key="'+attr(key)+'">'+
+    '<div class="card-h"><div>'+eyebrow+'<h2>'+esc(title)+'</h2></div>'+(count?'<span class="count">'+esc(count)+'</span>':'')+'</div>'+
+    '<div class="rows">'+rows+'</div>'+
+    '<div class="actions">'+
+      '<button class="btn primary" onclick="check(this,\''+jsa(key)+'\')">Check</button>'+
+      '<button class="btn ghost" onclick="reveal(this,\''+jsa(key)+'\')">Show answers</button>'+
+      '<button class="btn ghost" onclick="clearCard(this,\''+jsa(key)+'\')">Clear</button>'+
+      '<span class="tally" hidden></span>'+
+    '</div></section>';
+}
+
+function specOf(item){
+  if(item && typeof item==='object' && !Array.isArray(item)){
+    if(item.all) return {kind:'all', list:item.all};
+    if(item.any) return {kind:'any', list:item.any};
+  }
+  if(Array.isArray(item)) return {kind:'any', list:item};
+  return {kind:'any', list:[item]};
+}
+function acceptedFor(key){
+  if(state.mode==='eth') return [specOf(CODES[parseInt(key.slice(5))-1])];
+  if(key===PYRA_KEY) return PYRA_COMBINED.map(specOf);
+  const src = state.mode==='blocks' ? (BLOCK_ITEMS[key]||[]) : (ITEMS[key]||[]);
+  return src.map(specOf);
+}
+function allPresent(typed, words){
+  const toks=norm(typed).split(/[\s,.;/+&]+/).filter(Boolean);
+  return words.every(w=> toks.some(t=> closeEnough(t, w, false)));
+}
+function ansHTML(sp){
+  if(sp.kind==='all') return 'Answer: <b>'+esc(sp.list.join(', '))+'</b>';
+  let s='Answer: <b>'+esc(sp.list[0])+'</b>';
+  if(sp.list.length>1) s+=' <span class="alt">(or '+sp.list.slice(1).map(esc).join(', ')+')</span>';
+  return s;
+}
+function check(btn,key){ checkCardEl(btn.closest('.card'),key); updateScore(); }
+function checkCardEl(card,key){
+  const specs=acceptedFor(key); const lenient=state.mode==='eth'; let right=0;
+  specs.forEach((sp,i)=>{
+    const row=card.querySelector('#row-'+cssId(key)+'-'+i);
+    const inp=row.querySelector('input,textarea'); const mark=row.querySelector('.mark'); const hint=row.querySelector('.correct');
+    const v=inp.value;
+    const ok = sp.kind==='all' ? allPresent(v, sp.list) : sp.list.some(a=>closeEnough(v, a, lenient));
+    row.classList.toggle('ok',ok); row.classList.toggle('no',!ok);
+    mark.textContent = v.trim()==='' ? '' : (ok?'\u2713':'\u2717'); mark.className='mark '+(ok?'ok':'no');
+    if(ok){right++; hint.hidden=true;} else { hint.hidden=false; hint.innerHTML=ansHTML(sp); }
+  });
+  const t=card.querySelector('.tally'); t.hidden=false;
+  t.textContent=right+' / '+specs.length; t.className='tally '+(right===specs.length?'ok':'part');
+}
+function checkAll(){ document.querySelectorAll('#main .card').forEach(c=>checkCardEl(c, c.dataset.key)); updateScore(); }
+function reveal(btn,key){ revealCard(btn.closest('.card'),key); }
+function revealCard(card,key){
+  acceptedFor(key).forEach((sp,i)=>{ const h=card.querySelector('#row-'+cssId(key)+'-'+i+' .correct'); h.hidden=false; h.innerHTML=ansHTML(sp); });
+}
+function clearCard(btn,key){ clearCardEl(btn.closest('.card'),key); save(); updateScore(); }
+function clearCardEl(card,key){
+  acceptedFor(key).forEach((sp,i)=>{
+    const row=card.querySelector('#row-'+cssId(key)+'-'+i);
+    const inp=row.querySelector('input,textarea'); inp.value='';
+    row.classList.remove('ok','no'); row.querySelector('.mark').textContent=''; row.querySelector('.correct').hidden=true;
+    const store=state.ans[state.mode]; if(store[key]) store[key][i]='';
+  });
+  card.querySelector('.tally').hidden=true;
+}
+function revealAll(){ document.querySelectorAll('#main .card').forEach(c=>revealCard(c, c.dataset.key)); }
+function clearAll(){ document.querySelectorAll('#main .card').forEach(c=>clearCardEl(c, c.dataset.key)); save(); updateScore(); }
+function updateScore(){
+  const el=document.getElementById('score'); if(!el|| (state.mode!=='phil' && state.mode!=='blocks')) return;
+  let done=0,total=0;
+  document.querySelectorAll('.card .tally').forEach(t=>{ if(!t.hidden){ const[a,b]=t.textContent.split(' / ').map(Number); done+=a; total+=b; } });
+  el.innerHTML = total? 'Score <b>'+done+' / '+total+'</b> checked' : '';
+}
+function cssId(s){ return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
+function attr(s){ return esc(s); }
+function jsa(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+// auto-hide header: hide when scrolling down, reveal when scrolling up
+let _lastY=window.scrollY||0;
+window.addEventListener('scroll',()=>{ const y=window.scrollY||0, hd=document.querySelector('header');
+  if(y>_lastY && y>80) hd.classList.add('head-hidden'); else hd.classList.remove('head-hidden'); _lastY=y; },{passive:true});
+</script>
