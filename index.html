@@ -286,20 +286,20 @@ function welcomePage(){
       '<button class="btn primary" onclick="setMode(\'phil\')">Philosophies</button>'+
       '<button class="btn" onclick="setMode(\'eth\')">Code of Ethics</button>'+
     '</div>'+
-    '<p class="credit">This guide was developed by Rachel Greenspan, Kim Hiep Si dojo. If you find any errors or have any suggestions, please email her at <a href="mailto:rgreenspan1@gmail.com">rgreenspan1@gmail.com</a>.<br>Version 0.2 \u00b7 Last updated 12-27-2026</p>'+
+    '<p class="credit">This guide was developed by Rachel Greenspan, Kim Hiep Si dojo. If you find any errors or have any suggestions, please email her at <a href="mailto:rgreenspan1@gmail.com">rgreenspan1@gmail.com</a>.<br>Version 0.3 \u00b7 Last updated 12-27-2026</p>'+
   '</section>';
 }
 function labeledRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num plabel">'+esc(label)+'</div>'+
-    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
+    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
 function inputRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num">'+(i+1)+'.</div>'+
-    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
+    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
