@@ -356,9 +356,9 @@ function card(eyebrowHTML,title,count,rows,key){
     '<div class="card-h"><div>'+eyebrow+'<h2>'+esc(title)+'</h2></div>'+(count?'<span class="count">'+esc(count)+'</span>':'')+'</div>'+
     '<div class="rows">'+rows+'</div>'+
     '<div class="actions">'+
-      '<button class="btn primary" onclick="check(this,\''+jsa(key)+'\')">Check</button>'+
-      '<button class="btn ghost" onclick="reveal(this,\''+jsa(key)+'\')">Show answers</button>'+
-      '<button class="btn ghost" onclick="clearCard(this,\''+jsa(key)+'\')">Clear</button>'+
+      '<button class="btn primary" onclick="check(this)">Check</button>'+
+      '<button class="btn ghost" onclick="reveal(this)">Show answers</button>'+
+      '<button class="btn ghost" onclick="clearCard(this)">Clear</button>'+
       '<span class="tally" hidden></span>'+
     '</div></section>';
 }
@@ -387,7 +387,7 @@ function ansHTML(sp){
   if(sp.list.length>1) s+=' <span class="alt">(or '+sp.list.slice(1).map(esc).join(', ')+')</span>';
   return s;
 }
-function check(btn,key){ checkCardEl(btn.closest('.card'),key); updateScore(); }
+function check(btn){ const c=btn.closest('.card'); checkCardEl(c,c.dataset.key); updateScore(); }
 function checkCardEl(card,key){
   const specs=acceptedFor(key); const lenient=state.mode==='eth'; let right=0;
   specs.forEach((sp,i)=>{
@@ -403,11 +403,11 @@ function checkCardEl(card,key){
   t.textContent=right+' / '+specs.length; t.className='tally '+(right===specs.length?'ok':'part');
 }
 function checkAll(){ document.querySelectorAll('#main .card').forEach(c=>checkCardEl(c, c.dataset.key)); updateScore(); }
-function reveal(btn,key){ revealCard(btn.closest('.card'),key); }
+function reveal(btn){ const c=btn.closest('.card'); revealCard(c,c.dataset.key); }
 function revealCard(card,key){
   acceptedFor(key).forEach((sp,i)=>{ const h=card.querySelector('#row-'+cssId(key)+'-'+i+' .correct'); h.hidden=false; h.innerHTML=ansHTML(sp); });
 }
-function clearCard(btn,key){ clearCardEl(btn.closest('.card'),key); save(); updateScore(); }
+function clearCard(btn){ const c=btn.closest('.card'); clearCardEl(c,c.dataset.key); save(); updateScore(); }
 function clearCardEl(card,key){
   acceptedFor(key).forEach((sp,i)=>{
     const row=card.querySelector('#row-'+cssId(key)+'-'+i);
