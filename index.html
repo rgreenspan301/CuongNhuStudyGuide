@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
 <title>Cuong Nhu Study Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A study guide for Cuong Nhu martial arts students. Type the items of each philosophy, from the Three-O's Principle through the Shodan set, or the eight codes of ethics from memory, then check for a green check or red X and see the correct answer. Filter philosophies by belt rank from One Green to Shodan, including the Brown Belt pyramid formulas. A quiz, flash-card or memorization trainer for the dojo.">
@@ -15,7 +18,7 @@
   --ok:#1f7a46; --ok-bg:#e4f3ec; --no:#c62b2b; --no-bg:#fbe9e7;
   --green:#3f8f4f; --brown:#7c4a26; --black:#2b2a27;
   --radius:12px; --maxw:760px;
-  --f-head:"Oswald",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+  --f-head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --f-body:"Barlow",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#13161a; --surface:#20242b; --fg:#e7eaef; --muted:#9aa4b0; --line:#323842;
@@ -234,6 +237,7 @@ function render(){ if(!DATA)return; renderControls(); renderMain(); }
 
 function renderControls(){
   const c=document.getElementById('controls');
+  const oldRow=c.querySelector('.ranks'); const keepX=oldRow?oldRow.scrollLeft:0;
   if(state.mode==='welcome'){ c.hidden=true; c.innerHTML=''; return; }
   c.hidden=false;
   let left='';
@@ -251,6 +255,7 @@ function renderControls(){
       '<button class="btn ghost" onclick="clearAll()">Clear all</button>'+
       '<span class="score" id="score"></span>'+
     '</div>';
+  const newRow=c.querySelector('.ranks'); if(newRow) newRow.scrollLeft=keepX;
 }
 
 function renderMain(){
@@ -286,14 +291,14 @@ function welcomePage(){
 function labeledRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num plabel">'+esc(label)+'</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
 function inputRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num">'+(i+1)+'.</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
