@@ -79,6 +79,7 @@ main.wrap{padding-block:1.1rem 3.5rem;display:flex;flex-direction:column;gap:1re
 .field input,.field textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);
   border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem}
 .field textarea{resize:vertical;min-height:4.5rem;line-height:1.45}
+.field textarea.one{resize:none;min-height:0;overflow:hidden;display:block;line-height:1.4}
 .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .mark{min-width:1.4rem;text-align:center;padding-top:.5rem;font-size:1.1rem;font-weight:700}
 .mark.ok{color:var(--ok)} .mark.no{color:var(--no)}
@@ -133,7 +134,7 @@ footer{color:var(--muted);font-size:.78rem;text-align:center;padding:1.5rem 0 2r
   .rows{padding:.35rem .85rem .8rem}
   .row{gap:.45rem}
   .num{min-width:1.05rem}
-  .field input{min-height:44px}
+  .field input,.field textarea.one{min-height:44px}
   .actions{padding:.2rem .85rem .9rem;gap:.4rem}
   .actions .btn{flex:1 1 auto;min-height:42px;padding:.5rem .5rem}
   .tally{width:100%;text-align:right}
@@ -285,20 +286,20 @@ function welcomePage(){
       '<button class="btn primary" onclick="setMode(\'phil\')">Philosophies</button>'+
       '<button class="btn" onclick="setMode(\'eth\')">Code of Ethics</button>'+
     '</div>'+
-    '<p class="credit">This guide was developed by Rachel Greenspan, Kim Hiep Si dojo. If you find any errors or have any suggestions, please email her at <a href="mailto:rgreenspan1@gmail.com">rgreenspan1@gmail.com</a>.<br>Version 0.1 \u00b7 Last updated 12-20-2026</p>'+
+    '<p class="credit">This guide was developed by Rachel Greenspan, Kim Hiep Si dojo. If you find any errors or have any suggestions, please email her at <a href="mailto:rgreenspan1@gmail.com">rgreenspan1@gmail.com</a>.<br>Version 0.2 \u00b7 Last updated 12-27-2026</p>'+
   '</section>';
 }
 function labeledRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num plabel">'+esc(label)+'</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
 function inputRow(key,i,label){
   return '<div class="row" id="row-'+cssId(key)+'-'+i+'">'+
     '<div class="num">'+(i+1)+'.</div>'+
-    '<div class="field"><input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'">'+
+    '<div class="field"><textarea class="one" rows="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="true" enterkeyhint="next" data-key="'+attr(key)+'" data-idx="'+i+'" aria-label="'+esc(label)+'"></textarea>'+
       '<div class="correct" hidden></div></div>'+
     '<div class="mark" aria-hidden="true"></div></div>';
 }
@@ -427,11 +428,17 @@ function updateScore(){
 function cssId(s){ return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
 function attr(s){ return esc(s); }
 function jsa(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+// one-line answer boxes: no line breaks, grow if a long answer wraps
+function fitOne(t){ t.style.height='auto'; t.style.height=t.scrollHeight+'px'; }
+document.addEventListener('input',e=>{ const t=e.target; if(!t.classList||!t.classList.contains('one')) return;
+  if(/[\r\n]/.test(t.value)) t.value=t.value.replace(/[\r\n]+/g,' '); fitOne(t); });
+new MutationObserver(()=>document.querySelectorAll('#main textarea.one').forEach(fitOne)).observe(document.getElementById('main'),{childList:true});
+window.addEventListener('resize',()=>document.querySelectorAll('#main textarea.one').forEach(fitOne));
 // Enter / Next jumps to the next answer box
 document.addEventListener('keydown',e=>{
-  const t=e.target; if(e.key!=='Enter'||t.tagName!=='INPUT'||!t.dataset.key) return;
+  const t=e.target; if(e.key!=='Enter'||!t.classList.contains('one')||!t.dataset.key) return;
   e.preventDefault();
-  const all=[...document.querySelectorAll('#main input[data-key]')]; const nx=all[all.indexOf(t)+1];
+  const all=[...document.querySelectorAll('#main textarea.one')]; const nx=all[all.indexOf(t)+1];
   if(nx){ nx.focus(); nx.scrollIntoView({block:'center',behavior:'smooth'}); } else t.blur();
 });
 // auto-hide header: hide when scrolling down, reveal when scrolling up
